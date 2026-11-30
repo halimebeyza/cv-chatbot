@@ -1,0 +1,102 @@
+{
+  "name": "Halime Beyza EŞGÜNOĞLU",
+  "headline": "Management Information Systems (MIS) Student · Coordinator & Coach",
+  "summary": "Management Information Systems undergraduate at Boğaziçi University with hands-on experience in volunteer team leadership, program coordination, stakeholder communication, and social media content planning.",
+  "contact": {
+    "email": "beyzaesgunoglu@gmail.com",
+    "location": "Istanbul, Turkey",
+    "birthYear": "2006",
+    "linkedin": "",
+    "github": "https://github.com/halimebeyza"
+  },
+  "education": [
+    {
+      "institution": "Boğaziçi University",
+      "degree": "B.S. in Management Information Systems (English)",
+      "period": "2024 – 2029",
+      "details": "Undergraduate program taught in English combining business management, information systems, and technology."
+    },
+    {
+      "institution": "Prof. Dr. Necmettin Erbakan Science High School",
+      "degree": "High School Diploma",
+      "period": "2020 – 2024",
+      "details": "Science-focused secondary education."
+    }
+  ],
+  "experience": [
+    {
+      "role": "Manager / Team Coordinator",
+      "organization": "zBurada",
+      "period": "September 2026 – Present",
+      "highlights": [
+        "Coordinating a 30-person volunteer team for the 2026–2027 term."
+      ]
+    },
+    {
+      "role": "YKS Academic Coach",
+      "organization": "Coachify",
+      "period": "September 2026 – Present",
+      "highlights": [
+        "Providing academic coaching and structured study guidance to students preparing for the YKS university entrance exam."
+      ]
+    },
+    {
+      "role": "Social Media Coordinator",
+      "organization": "Boğaziçi Education and Research Club (EREC)",
+      "period": "August 2026 – Present",
+      "highlights": [
+        "Planning Instagram content schedules and designing visual posts using Canva."
+      ]
+    },
+    {
+      "role": "Communications Coordinator",
+      "organization": "zBurada",
+      "period": "October 2025 – September 2026",
+      "highlights": [
+        "Managed participant communication workflows and strategies.",
+        "Led feedback collection and evaluation processes.",
+        "Recorded and archived meeting notes."
+      ]
+    },
+    {
+      "role": "zBurada Ambassador Program Coordinator",
+      "organization": "zBurada",
+      "period": "December 2025 – June 2026",
+      "highlights": [
+        "Managed matching and communication between the internal team, high school students, and mentors.",
+        "Coordinated the planning and execution of program events."
+      ]
+    }
+  ],
+  "certificates": [
+    {
+      "title": "Diction Program Certificate",
+      "issuer": "Ministry of National Education (MEB)",
+      "date": "August 2025"
+    }
+  ],
+  "skills": [
+    "Canva",
+    "Google Workspace (Docs, Sheets)",
+    "Team Coordination",
+    "Event Planning",
+    "Stakeholder Communication",
+    "Social Media Content Planning"
+  ],
+  "languages": [
+    {
+      "name": "English",
+      "level": "Upper-Intermediate (B2+)"
+    },
+    {
+      "name": "Spanish",
+      "level": "Beginner (A1)"
+    }
+  ],
+  "suggestedQuestions": [
+    "Summarize Beyza's background",
+    "What is her leadership experience at zBurada?",
+    "Tell me about her education and skills",
+    "What certificates and languages does she have?"
+  ]
+}

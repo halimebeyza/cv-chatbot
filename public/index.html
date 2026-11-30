@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Halime Beyza EŞGÜNOĞLU — CV & AI Assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand">
+        <span class="brand-badge">HB</span>
+        <span class="brand-name" id="nav-name">Halime Beyza EŞGÜNOĞLU</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#experience">Experience</a>
+        <a href="#education">Education</a>
+        <a href="#skills">Skills</a>
+        <a href="#certificates">Certificates</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <button id="theme-toggle" class="btn btn-ghost" type="button" aria-label="Toggle color theme" title="Toggle light/dark mode">
+          <span id="theme-icon" aria-hidden="true">🌙</span>
+          <span class="hide-mobile" id="theme-label">Dark</span>
+        </button>
+        <button id="print-btn" class="btn btn-secondary" type="button">
+          Print / PDF
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="container page-content">
+    <section class="hero card">
+      <div class="hero-main">
+        <span class="eyebrow">Curriculum Vitae · Boğaziçi University MIS</span>
+        <h1 id="cv-name">Halime Beyza EŞGÜNOĞLU</h1>
+        <p class="headline" id="cv-headline"></p>
+        <p class="summary" id="cv-summary"></p>
+
+        <div class="hero-cta">
+          <button id="open-chat-hero" class="btn btn-primary" type="button">
+            ✨ Ask My AI CV Assistant
+          </button>
+          <a id="email-cta" class="btn btn-secondary" href="mailto:beyzaesgunoglu@gmail.com">
+            Contact via Email
+          </a>
+        </div>
+      </div>
+
+      <aside class="hero-meta" aria-label="Contact and personal details">
+        <div class="meta-item">
+          <span class="meta-label">Location</span>
+          <span class="meta-value" id="cv-location">—</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Email</span>
+          <a class="meta-value meta-link" id="cv-email" href="#">—</a>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Birth Year</span>
+          <span class="meta-value" id="cv-birth">—</span>
+        </div>
+        <div class="meta-links" id="cv-social-links"></div>
+      </aside>
+    </section>
+
+    <div class="cv-grid">
+      <div class="cv-main-col">
+        <section id="experience" class="card section">
+          <div class="section-header">
+            <h2>Experience</h2>
+            <span class="section-count" id="exp-count"></span>
+          </div>
+          <div id="experience-list" class="timeline"></div>
+        </section>
+
+        <section id="education" class="card section">
+          <div class="section-header">
+            <h2>Education</h2>
+          </div>
+          <div id="education-list" class="timeline"></div>
+        </section>
+      </div>
+
+      <aside class="cv-side-col">
+        <section id="skills" class="card section">
+          <div class="section-header">
+            <h2>Skills</h2>
+          </div>
+          <div id="skills-list" class="pill-list"></div>
+        </section>
+
+        <section id="languages" class="card section">
+          <div class="section-header">
+            <h2>Languages</h2>
+          </div>
+          <div id="languages-list" class="stack-list"></div>
+        </section>
+
+        <section id="certificates" class="card section">
+          <div class="section-header">
+            <h2>Certificates</h2>
+          </div>
+          <div id="certificates-list" class="stack-list"></div>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="container footer">
+    <p>© <span id="footer-year"></span> <span id="footer-name">Halime Beyza EŞGÜNOĞLU</span> · Powered by Google Gemini &amp; Render</p>
+  </footer>
+
+  <!-- Floating Chatbot Launcher -->
+  <button id="chat-launcher" class="chat-launcher" type="button" aria-label="Open CV AI Chatbot" aria-expanded="false">
+    <span class="launcher-dot" aria-hidden="true"></span>
+    <span>Ask CV Bot</span>
+  </button>
+
+  <!-- Chatbot Drawer -->
+  <section id="chat-drawer" class="chat-drawer" aria-label="AI CV Assistant" hidden>
+    <header class="chat-header">
+      <div class="chat-title-wrap">
+        <div class="chat-avatar" aria-hidden="true">AI</div>
+        <div>
+          <h3>CV Assistant</h3>
+          <p class="chat-subtitle">Ask anything about Beyza's CV</p>
+        </div>
+      </div>
+      <div class="chat-header-actions">
+        <button id="chat-clear" class="icon-btn" type="button" title="Clear conversation" aria-label="Clear conversation">↺</button>
+        <button id="chat-close" class="icon-btn" type="button" title="Close chat" aria-label="Close chat">✕</button>
+      </div>
+    </header>
+
+    <div id="chat-messages" class="chat-messages" aria-live="polite"></div>
+
+    <div id="chat-suggestions" class="chat-suggestions"></div>
+
+    <form id="chat-form" class="chat-form">
+      <input
+        id="chat-input"
+        type="text"
+        placeholder="Ask about experience, education, skills..."
+        maxlength="1000"
+        autocomplete="off"
+        required
+      />
+      <button id="chat-send" class="btn btn-primary chat-send-btn" type="submit">Send</button>
+    </form>
+  </section>
+
+  <script src="/app.js" type="module"></script>
+</body>
+</html>
