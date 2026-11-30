@@ -1,30 +1,40 @@
 :root {
-  --bg: #f6f7fb;
-  --surface: #ffffff;
-  --surface-muted: #f0f2f8;
-  --text: #111827;
-  --text-muted: #4b5563;
-  --border: #e5e7eb;
-  --accent: #2563eb;
-  --accent-hover: #1d4ed8;
-  --accent-soft: rgba(37, 99, 235, 0.1);
-  --shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
-  --shadow-lg: 0 20px 50px rgba(15, 23, 42, 0.16);
-  --radius: 16px;
+  --bg: #f6efe4;
+  --bg-pattern: rgba(122, 28, 46, 0.06);
+  --surface: #fffaf2;
+  --surface-muted: #efe4d4;
+  --text: #261418;
+  --text-muted: #66494f;
+  --border: #cbb8a2;
+  --border-strong: #5c1624;
+  --accent: #7a1c2e;
+  --accent-hover: #5b1220;
+  --accent-text: #fff9f2;
+  --accent-soft: rgba(122, 28, 46, 0.1);
+  --gold: #9a6b3b;
+  --shadow-retro: 5px 5px 0px #d5c1a9;
+  --shadow-btn: 3px 3px 0px #4a0f1b;
+  --shadow-lg: 8px 8px 0px rgba(74, 15, 27, 0.28);
+  --radius: 10px;
 }
 
 [data-theme="dark"] {
-  --bg: #0b1120;
-  --surface: #111827;
-  --surface-muted: #1e293b;
-  --text: #f3f4f6;
-  --text-muted: #9ca3af;
-  --border: #1f2937;
-  --accent: #60a5fa;
-  --accent-hover: #3b82f6;
-  --accent-soft: rgba(96, 165, 250, 0.14);
-  --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
-  --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.6);
+  --bg: #14090c;
+  --bg-pattern: rgba(214, 102, 124, 0.07);
+  --surface: #1e0f14;
+  --surface-muted: #2b161d;
+  --text: #f5eadc;
+  --text-muted: #c8aeb3;
+  --border: #4d2934;
+  --border-strong: #c9566c;
+  --accent: #a62c44;
+  --accent-hover: #bf3954;
+  --accent-text: #fff8f0;
+  --accent-soft: rgba(201, 86, 108, 0.16);
+  --gold: #d4a36a;
+  --shadow-retro: 5px 5px 0px #090406;
+  --shadow-btn: 3px 3px 0px #090406;
+  --shadow-lg: 8px 8px 0px rgba(0, 0, 0, 0.65);
 }
 
 * {
@@ -37,22 +47,28 @@ html {
 
 body {
   margin: 0;
-  font-family: "Inter", system-ui, -apple-system, sans-serif;
-  background: var(--bg);
+  font-family: "DM Sans", system-ui, -apple-system, sans-serif;
+  background-color: var(--bg);
+  background-image: radial-gradient(var(--bg-pattern) 1px, transparent 1px);
+  background-size: 20px 20px;
   color: var(--text);
-  line-height: 1.6;
+  line-height: 1.65;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 h1, h2, h3 {
-  font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+  font-family: "Playfair Display", Georgia, serif;
   margin: 0;
-  line-height: 1.25;
+  line-height: 1.2;
 }
 
 a {
   color: var(--accent);
   text-decoration: none;
+}
+
+[data-theme="dark"] a {
+  color: #e28395;
 }
 
 a:hover {
@@ -71,9 +87,9 @@ a:hover {
   position: sticky;
   top: 0;
   z-index: 20;
-  backdrop-filter: blur(12px);
-  background: color-mix(in srgb, var(--surface) 85%, transparent);
-  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(10px);
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  border-bottom: 2px solid var(--border);
 }
 
 .topbar-inner {
@@ -81,16 +97,18 @@ a:hover {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  height: 64px;
+  height: 66px;
 }
 
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  color: var(--text);
+  gap: 11px;
+  color: var(--text) !important;
+  font-family: "Playfair Display", Georgia, serif;
   font-weight: 700;
-  font-size: 0.95rem;
+  font-size: 1rem;
+  letter-spacing: 0.01em;
 }
 
 .brand:hover {
@@ -98,15 +116,18 @@ a:hover {
 }
 
 .brand-badge {
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
+  width: 36px;
+  height: 36px;
+  border-radius: 6px;
   background: var(--accent);
-  color: #ffffff;
+  color: var(--accent-text);
+  border: 1.5px solid var(--border-strong);
+  box-shadow: 2px 2px 0px var(--border-strong);
   display: grid;
   place-items: center;
+  font-family: "IBM Plex Mono", monospace;
   font-size: 0.85rem;
-  font-weight: 800;
+  font-weight: 600;
 }
 
 .nav-links {
@@ -117,13 +138,20 @@ a:hover {
 
 .nav-links a {
   color: var(--text-muted);
-  font-size: 0.9rem;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
   font-weight: 500;
 }
 
 .nav-links a:hover {
-  color: var(--text);
+  color: var(--accent);
   text-decoration: none;
+}
+
+[data-theme="dark"] .nav-links a:hover {
+  color: #e28395;
 }
 
 .topbar-actions {
@@ -138,14 +166,14 @@ a:hover {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  border: 1px solid transparent;
-  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  border-radius: 7px;
   padding: 9px 15px;
   font: inherit;
   font-size: 0.88rem;
   font-weight: 600;
   cursor: pointer;
-  transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease, border-color 0.15s ease;
 }
 
 .btn:hover {
@@ -153,12 +181,15 @@ a:hover {
 }
 
 .btn:active {
-  transform: translateY(1px);
+  transform: translate(2px, 2px);
+  box-shadow: none !important;
 }
 
 .btn-primary {
   background: var(--accent);
-  color: #ffffff;
+  color: var(--accent-text) !important;
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-btn);
 }
 
 .btn-primary:hover {
@@ -167,7 +198,7 @@ a:hover {
 
 .btn-secondary {
   background: var(--surface-muted);
-  color: var(--text);
+  color: var(--text) !important;
   border-color: var(--border);
 }
 
@@ -176,8 +207,8 @@ a:hover {
 }
 
 .btn-ghost {
-  background: transparent;
-  color: var(--text);
+  background: var(--surface);
+  color: var(--text) !important;
   border-color: var(--border);
 }
 
@@ -187,8 +218,8 @@ a:hover {
 
 /* Page layout */
 .page-content {
-  padding-top: 28px;
-  padding-bottom: 64px;
+  padding-top: 30px;
+  padding-bottom: 70px;
   display: flex;
   flex-direction: column;
   gap: 24px;
@@ -196,46 +227,58 @@ a:hover {
 
 .card {
   background: var(--surface);
-  border: 1px solid var(--border);
+  border: 1.5px solid var(--border);
   border-radius: var(--radius);
-  box-shadow: var(--shadow);
+  box-shadow: var(--shadow-retro);
 }
 
 /* Hero */
 .hero {
-  padding: 32px;
+  padding: 34px;
   display: grid;
   grid-template-columns: 1.55fr 1fr;
   gap: 28px;
   align-items: start;
+  border-top: 5px solid var(--accent);
 }
 
 .eyebrow {
   display: inline-block;
   padding: 4px 10px;
-  border-radius: 999px;
+  border-radius: 4px;
   background: var(--accent-soft);
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
   color: var(--accent);
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  margin-bottom: 12px;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.74rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 14px;
+}
+
+[data-theme="dark"] .eyebrow {
+  color: #e99aa9;
 }
 
 .hero h1 {
-  font-size: clamp(1.7rem, 3vw, 2.35rem);
-  letter-spacing: -0.02em;
+  font-size: clamp(1.85rem, 3.2vw, 2.55rem);
+  letter-spacing: -0.01em;
 }
 
 .headline {
-  margin: 8px 0 12px;
+  margin: 10px 0 12px;
   font-size: 1.05rem;
   font-weight: 600;
   color: var(--accent);
 }
 
+[data-theme="dark"] .headline {
+  color: #e28395;
+}
+
 .summary {
-  margin: 0 0 22px;
+  margin: 0 0 24px;
   color: var(--text-muted);
   max-width: 62ch;
 }
@@ -248,8 +291,8 @@ a:hover {
 
 .hero-meta {
   background: var(--surface-muted);
-  border: 1px solid var(--border);
-  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
   padding: 18px;
   display: flex;
   flex-direction: column;
@@ -263,9 +306,10 @@ a:hover {
 }
 
 .meta-label {
-  font-size: 0.75rem;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.7rem;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.08em;
   color: var(--text-muted);
   font-weight: 600;
 }
@@ -279,14 +323,19 @@ a:hover {
 
 .meta-link {
   color: var(--accent);
+  font-weight: 600;
+}
+
+[data-theme="dark"] .meta-link {
+  color: #e99aa9;
 }
 
 .meta-links {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  padding-top: 6px;
-  border-top: 1px solid var(--border);
+  padding-top: 8px;
+  border-top: 1px dashed var(--border);
 }
 
 .social-pill {
@@ -294,17 +343,18 @@ a:hover {
   align-items: center;
   gap: 6px;
   padding: 6px 11px;
-  border-radius: 8px;
+  border-radius: 6px;
   background: var(--surface);
-  border: 1px solid var(--border);
-  color: var(--text);
-  font-size: 0.82rem;
+  border: 1.5px solid var(--border);
+  color: var(--text) !important;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.78rem;
   font-weight: 600;
 }
 
 .social-pill:hover {
   border-color: var(--accent);
-  color: var(--accent);
+  background: var(--accent-soft);
   text-decoration: none;
 }
 
@@ -333,17 +383,20 @@ a:hover {
   justify-content: space-between;
   margin-bottom: 18px;
   padding-bottom: 10px;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 2px solid var(--border);
 }
 
 .section-header h2 {
-  font-size: 1.15rem;
+  font-size: 1.3rem;
+  letter-spacing: 0.01em;
 }
 
 .section-count {
-  font-size: 0.8rem;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.76rem;
   color: var(--text-muted);
   font-weight: 600;
+  text-transform: uppercase;
 }
 
 /* Timeline */
@@ -366,7 +419,8 @@ a:hover {
   top: 6px;
   width: 10px;
   height: 10px;
-  border-radius: 50%;
+  border-radius: 2px;
+  transform: rotate(45deg);
   background: var(--accent);
 }
 
@@ -379,24 +433,31 @@ a:hover {
 }
 
 .item-title {
-  font-size: 1rem;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 1.06rem;
   font-weight: 700;
 }
 
 .item-period {
-  font-size: 0.8rem;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.74rem;
   font-weight: 600;
   color: var(--accent);
   background: var(--accent-soft);
-  padding: 2px 9px;
-  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent);
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+[data-theme="dark"] .item-period {
+  color: #e99aa9;
 }
 
 .item-org {
   font-size: 0.9rem;
   font-weight: 600;
-  color: var(--text-muted);
-  margin-top: 2px;
+  color: var(--gold);
+  margin-top: 3px;
 }
 
 .item-bullets {
@@ -425,17 +486,18 @@ a:hover {
 
 .skill-pill {
   padding: 6px 12px;
-  border-radius: 999px;
+  border-radius: 5px;
   background: var(--surface-muted);
-  border: 1px solid var(--border);
-  font-size: 0.85rem;
-  font-weight: 600;
+  border: 1.5px solid var(--border);
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.8rem;
+  font-weight: 500;
 }
 
 .stack-list {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
 }
 
 .stack-row {
@@ -444,7 +506,7 @@ a:hover {
   align-items: baseline;
   gap: 12px;
   padding: 10px 12px;
-  border-radius: 10px;
+  border-radius: 7px;
   background: var(--surface-muted);
   border: 1px solid var(--border);
 }
@@ -454,16 +516,18 @@ a:hover {
 }
 
 .stack-row span {
-  font-size: 0.85rem;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.78rem;
   color: var(--text-muted);
   text-align: right;
 }
 
 .cert-card {
   padding: 12px 14px;
-  border-radius: 10px;
+  border-radius: 7px;
   background: var(--surface-muted);
   border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
 }
 
 .cert-card strong {
@@ -473,7 +537,7 @@ a:hover {
 
 .cert-card span {
   display: block;
-  font-size: 0.84rem;
+  font-size: 0.82rem;
   color: var(--text-muted);
   margin-top: 2px;
 }
@@ -481,7 +545,8 @@ a:hover {
 .footer {
   padding: 20px;
   text-align: center;
-  font-size: 0.85rem;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.78rem;
   color: var(--text-muted);
 }
 
@@ -495,15 +560,15 @@ a:hover {
   align-items: center;
   gap: 10px;
   padding: 13px 18px;
-  border: none;
+  border: 1.5px solid var(--border-strong);
   border-radius: 999px;
   background: var(--accent);
-  color: #ffffff;
+  color: var(--accent-text);
   font: inherit;
   font-weight: 700;
   font-size: 0.92rem;
   cursor: pointer;
-  box-shadow: var(--shadow-lg);
+  box-shadow: var(--shadow-btn);
   transition: transform 0.15s ease, background-color 0.15s ease;
 }
 
@@ -516,8 +581,8 @@ a:hover {
   width: 9px;
   height: 9px;
   border-radius: 50%;
-  background: #4ade80;
-  box-shadow: 0 0 0 4px rgba(74, 222, 128, 0.25);
+  background: #f5d08a;
+  box-shadow: 0 0 0 4px rgba(245, 208, 138, 0.28);
 }
 
 .chat-drawer {
@@ -528,8 +593,8 @@ a:hover {
   width: min(400px, calc(100vw - 24px));
   height: min(560px, calc(100vh - 110px));
   background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 18px;
+  border: 2px solid var(--border-strong);
+  border-radius: 12px;
   box-shadow: var(--shadow-lg);
   display: flex;
   flex-direction: column;
@@ -542,7 +607,7 @@ a:hover {
 
 .chat-header {
   padding: 14px 16px;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1.5px solid var(--border);
   background: var(--surface-muted);
   display: flex;
   align-items: center;
@@ -559,22 +624,24 @@ a:hover {
 .chat-avatar {
   width: 34px;
   height: 34px;
-  border-radius: 10px;
+  border-radius: 6px;
   background: var(--accent);
-  color: #ffffff;
+  color: var(--accent-text);
+  border: 1px solid var(--border-strong);
   display: grid;
   place-items: center;
+  font-family: "IBM Plex Mono", monospace;
   font-size: 0.8rem;
-  font-weight: 800;
+  font-weight: 700;
 }
 
 .chat-header h3 {
-  font-size: 0.95rem;
+  font-size: 1rem;
 }
 
 .chat-subtitle {
   margin: 0;
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   color: var(--text-muted);
 }
 
@@ -586,8 +653,8 @@ a:hover {
 .icon-btn {
   width: 30px;
   height: 30px;
-  border-radius: 8px;
-  border: 1px solid var(--border);
+  border-radius: 6px;
+  border: 1.5px solid var(--border);
   background: var(--surface);
   color: var(--text);
   cursor: pointer;
@@ -612,7 +679,7 @@ a:hover {
 .msg {
   max-width: 86%;
   padding: 10px 13px;
-  border-radius: 14px;
+  border-radius: 10px;
   font-size: 0.9rem;
   line-height: 1.5;
   word-wrap: break-word;
@@ -621,8 +688,9 @@ a:hover {
 .msg-user {
   align-self: flex-end;
   background: var(--accent);
-  color: #ffffff;
-  border-bottom-right-radius: 4px;
+  color: var(--accent-text);
+  border: 1px solid var(--border-strong);
+  border-bottom-right-radius: 2px;
 }
 
 .msg-bot {
@@ -630,7 +698,7 @@ a:hover {
   background: var(--surface-muted);
   color: var(--text);
   border: 1px solid var(--border);
-  border-bottom-left-radius: 4px;
+  border-bottom-left-radius: 2px;
 }
 
 .msg-bot ul {
@@ -639,8 +707,8 @@ a:hover {
 }
 
 .msg-error {
-  border-color: #ef4444;
-  color: #ef4444;
+  border-color: #b91c1c;
+  color: #b91c1c;
 }
 
 .chat-suggestions {
@@ -654,32 +722,32 @@ a:hover {
   border: 1px solid var(--border);
   background: var(--surface-muted);
   color: var(--text);
-  border-radius: 999px;
-  padding: 5px 10px;
+  border-radius: 5px;
+  padding: 5px 9px;
   font: inherit;
-  font-size: 0.77rem;
+  font-size: 0.76rem;
   cursor: pointer;
   text-align: left;
 }
 
 .suggestion-chip:hover {
   border-color: var(--accent);
-  color: var(--accent);
+  background: var(--accent-soft);
 }
 
 .chat-form {
   display: flex;
   gap: 8px;
   padding: 12px 14px;
-  border-top: 1px solid var(--border);
+  border-top: 1.5px solid var(--border);
   background: var(--surface);
 }
 
 .chat-form input {
   flex: 1;
   min-width: 0;
-  border: 1px solid var(--border);
-  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  border-radius: 7px;
   padding: 9px 12px;
   background: var(--bg);
   color: var(--text);
@@ -743,6 +811,7 @@ a:hover {
 
   body {
     background: #ffffff;
+    background-image: none;
     color: #111827;
   }
 
